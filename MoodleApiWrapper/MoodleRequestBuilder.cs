@@ -1,9 +1,8 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Globalization;
 using System.Linq;
-using System.Web;
 
 using Microsoft.Extensions.Options;
 
@@ -571,7 +570,7 @@ public class MoodleRequestBuilder
         var uriBuilder = new UriBuilder(host.TrimEnd('/'));
         uriBuilder.Path += WebserviceEndpoint;
 
-        var query = HttpUtility.ParseQueryString(uriBuilder.Query);
+        var query = QueryStringHelper.ParseQuery(uriBuilder.Query);
 
         query["wstoken"] = apiToken;
         query["wsfunction"] = method.ToString();
@@ -579,7 +578,7 @@ public class MoodleRequestBuilder
 
         queryCallback(query);
 
-        uriBuilder.Query = query.ToString() ?? string.Empty;
+        uriBuilder.Query = QueryStringHelper.ToQueryString(query);
 
         return uriBuilder.ToString();
     }
