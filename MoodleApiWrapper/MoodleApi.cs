@@ -146,7 +146,7 @@ internal class MoodleApi : IMoodleApi
     {
         var courseGroups = await GetCourseGroups(courseId, cancellationToken);
         return courseGroups is { SuccessfulCall: true, Data.Length: > 0 }
-            ? courseGroups.Data.SingleOrDefault(g => g.name == groupName)
+            ? courseGroups.Data.SingleOrDefault(g => string.Equals(WebUtility.HtmlDecode(g.name), groupName, StringComparison.Ordinal))
             : null;
     }
 
